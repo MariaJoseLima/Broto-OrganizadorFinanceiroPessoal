@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Broto — o carro, a viagem, a casa própria. Comece a guardar de verdade.</title>
+<meta name="description" content="O app de organização financeira que te ajuda a guardar dinheiro pra objetivos de verdade — carro, viagem, casa própria — e organiza o resto no caminho. Pagamento único, sem mensalidade.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23B8E62E'/%3E%3Cpath d='M20 30 V17' stroke='%232F4A1E' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M20 20 C20 14 24 12 28 12 C28 18 24 20 20 20 Z' fill='%232F4A1E'/%3E%3Cpath d='M20 24 C20 19 16 17 13 17 C13 22 16 24 20 24 Z' fill='%234C6B2F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF7EF;
+    --card:#FFFFFF;
+    --ink:#262B22;
+    --ink-soft:#5B6355;
+    --forest:#16A34A;
+    --forest-deep:#14532D;
+    --moss:#22C55E;
+    --moss-soft:#86EFAC;
+    --mint:#DCFCE7;
+    --mint-strong:#BBF7D0;
+    --gold:#C99A3D;
+    --gold-soft:#F5E8C7;
+    --coral:#C1603E;
+    --coral-soft:#F5DFD2;
+    --line:rgba(38,43,34,0.13);
+    --line-strong:rgba(38,43,34,0.26);
+    --lime:#B8E62E;
+    --lime-deep:#2F4A1E;
+    --lime-soft:#5C7A3A;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  h1,h2,h3{font-family:'Fraunces',serif;margin:0;color:var(--forest);}
+  .mono{font-family:'Space Mono',monospace;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+  a{color:inherit;}
+  img,svg{display:block;}
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:40;
+    background:rgba(247,245,239,0.9);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1080px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .nav-brand{display:flex;align-items:center;gap:9px;font-family:'Fraunces',serif;font-weight:600;font-size:19px;color:var(--forest);}
+  .nav-cta{
+    margin-left:auto;background:var(--lime);color:var(--lime-deep);text-decoration:none;
+    padding:10px 18px;border-radius:9px;font-size:13.5px;font-weight:600;
+    white-space:nowrap;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:56px 0 40px;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:48px;align-items:center;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:7px;background:var(--mint-strong);color:var(--forest);
+    font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:20px;margin-bottom:18px;
+  }
+  .hero h1{font-size:44px;line-height:1.1;font-weight:600;letter-spacing:-0.01em;margin-bottom:18px;}
+  .hero h1 em{font-style:normal;color:var(--moss);}
+  .hero-sub{font-size:17px;color:var(--ink-soft);margin-bottom:26px;max-width:480px;}
+  .hero-ctas{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+  .btn-primary{
+    display:inline-block;background:var(--lime);color:var(--lime-deep);text-decoration:none;
+    padding:15px 26px;border-radius:11px;font-size:15.5px;font-weight:600;
+  }
+  .price-tag{font-size:13px;color:var(--ink-soft);}
+  .price-tag .mono{font-size:15px;font-weight:700;color:var(--forest);}
+
+  .phone{
+    width:270px;background:#111;border-radius:38px;padding:12px;
+    margin:0 auto;box-shadow:0 30px 60px -20px rgba(38,43,34,0.35);
+  }
+  .phone-screen{background:var(--paper);border-radius:27px;overflow:hidden;height:540px;position:relative;padding:22px 13px 12px;}
+  .phone-notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:100px;height:18px;background:#111;border-radius:0 0 12px 12px;z-index:5;}
+  .phone-brand{display:flex;align-items:center;gap:6px;margin-bottom:2px;}
+  .phone-brand span{font-family:'Fraunces',serif;font-weight:500;font-size:15px;color:var(--forest);}
+  .phone-tagline{font-size:9.5px;color:var(--ink-soft);margin:0 0 10px;}
+  .phone-hero{background:var(--lime);border-radius:15px;padding:13px;position:relative;margin-bottom:9px;}
+  .phone-hero .sprout{position:absolute;right:11px;top:11px;}
+  .phone-hero .label{font-size:9px;text-transform:uppercase;letter-spacing:0.06em;color:var(--lime-soft);margin:0 0 4px;}
+  .phone-hero .value{font-family:'Space Mono',monospace;font-size:21px;font-weight:700;color:var(--lime-deep);}
+  .phone-stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:9px;}
+  .phone-stats div{background:#fff;border-radius:9px;padding:8px 9px;}
+  .phone-stats p{margin:0;font-size:9px;color:var(--ink-soft);}
+  .phone-stats .v{font-family:'Space Mono',monospace;font-size:12px;font-weight:700;color:var(--ink);margin-top:2px;}
+  .phone-row{background:#fff;border-radius:9px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+  .phone-row .cat{font-size:10px;font-weight:500;}
+  .phone-row .meta{font-size:8.5px;color:var(--ink-soft);}
+  .phone-row .val{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;}
+
+  /* ---------- Stat callout ---------- */
+  .stat-callout{padding:8px 0 48px;}
+  .stat-callout-box{
+    background:var(--mint);border:1px solid var(--line);border-radius:20px;
+    padding:30px 28px;text-align:center;max-width:620px;margin:0 auto;
+  }
+  .stat-callout-label{font-size:12.5px;font-weight:600;color:var(--moss);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;}
+  .stat-callout-number{font-size:23px;font-weight:600;color:var(--forest);margin-bottom:10px;line-height:1.35;}
+  .stat-callout-number .mono{font-family:'Space Mono',monospace;color:var(--coral);font-weight:700;}
+  .stat-callout-sub{font-size:14.5px;color:var(--ink-soft);max-width:460px;margin:0 auto;line-height:1.55;}
+
+  /* ---------- Pain band ---------- */
+  .pain{background:var(--forest-deep);color:#fff;padding:52px 0;}
+  .pain h2{color:#fff;font-size:28px;font-weight:600;margin-bottom:28px;max-width:560px;}
+  .pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .pain-item{border-left:2px solid var(--moss);padding-left:16px;}
+  .pain-item p{margin:0;color:var(--moss-soft);font-size:14.5px;line-height:1.6;}
+
+  /* ---------- Features ---------- */
+  .features{padding:64px 0;}
+  .why-organize{padding:8px 0 56px;}
+  .why-organize .features-sub{max-width:640px;}
+  .section-eyebrow{font-size:12.5px;font-weight:600;color:var(--moss);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;}
+  .features h2{font-size:30px;margin-bottom:8px;}
+  .features-sub{color:var(--ink-soft);font-size:15.5px;margin-bottom:36px;max-width:560px;}
+  .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .feature-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;}
+  .feature-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;}
+  .feature-icon.tone-daily{background:var(--mint);color:var(--forest);}
+  .feature-icon.tone-plan{background:var(--mint-strong);color:var(--forest);}
+  .feature-icon.tone-trust{background:var(--moss);color:#fff;}
+  .feature-card h3{font-size:16px;font-weight:600;margin-bottom:7px;color:var(--ink);}
+  .feature-card p{font-size:13.5px;color:var(--ink-soft);margin:0;line-height:1.55;}
+
+  /* ---------- Comparison ---------- */
+  .compare{padding:64px 0;background:var(--mint);}
+  .compare h2{font-size:30px;margin-bottom:36px;text-align:center;}
+  .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:760px;margin:0 auto;}
+  .compare-card{border-radius:18px;padding:26px;}
+  .compare-card.them{background:#fff;border:1px solid var(--line-strong);}
+  .compare-card.us{background:var(--forest);color:#fff;position:relative;box-shadow:0 0 0 3px var(--moss);}
+  .compare-card .tag{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px;}
+  .compare-card.them .tag{color:var(--coral);}
+  .compare-card.us .tag{color:var(--moss-soft);}
+  .compare-price{font-family:'Space Mono',monospace;font-size:32px;font-weight:700;margin-bottom:4px;}
+  .compare-price small{font-family:'Inter',sans-serif;font-size:13px;font-weight:400;}
+  .compare-note{font-size:12.5px;margin-bottom:16px;}
+  .compare-card.them .compare-note{color:var(--ink-soft);}
+  .compare-card.us .compare-note{color:var(--moss-soft);}
+  .compare-list{list-style:none;margin:0;padding:0;font-size:13.5px;}
+  .compare-list li{padding:5px 0;}
+
+  /* ---------- Screens ---------- */
+  .screens{padding:64px 0;text-align:center;}
+  .screens h2{font-size:30px;margin-bottom:10px;}
+  .screens-sub{color:var(--ink-soft);font-size:15.5px;margin-bottom:36px;}
+  .screens-row{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;}
+  .screens-row figcaption{font-size:12.5px;color:var(--ink-soft);margin-top:10px;}
+
+  /* ---------- Install ---------- */
+  .install{padding:64px 0;background:var(--card);}
+  .install h2{font-size:30px;margin-bottom:8px;text-align:center;}
+  .install-sub{color:var(--ink-soft);font-size:15.5px;margin-bottom:36px;text-align:center;}
+  .install-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .install-col{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;}
+  .install-col h3{font-size:16px;font-weight:600;color:var(--forest);margin-bottom:16px;display:flex;align-items:center;gap:9px;}
+  .install-steps{list-style:none;margin:0;padding:0;counter-reset:step;}
+  .install-steps li{counter-increment:step;position:relative;padding:0 0 16px 34px;font-size:13.5px;color:var(--ink-soft);}
+  .install-steps li:last-child{padding-bottom:0;}
+  .install-steps li::before{
+    content:counter(step);position:absolute;left:0;top:-1px;
+    width:23px;height:23px;border-radius:50%;background:var(--forest);color:#fff;
+    font-family:'Space Mono',monospace;font-size:11.5px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  /* ---------- Pricing ---------- */
+  .pricing{padding:70px 0;background:var(--forest);color:#fff;text-align:center;}
+  .pricing-eyebrow{font-size:12.5px;font-weight:600;color:var(--gold-soft);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:14px;}
+  .pricing h2{color:#fff;font-size:30px;margin-bottom:20px;}
+  .price-big{font-family:'Space Mono',monospace;font-size:56px;font-weight:700;margin-bottom:6px;}
+  .price-was{font-size:14px;color:var(--moss-soft);margin-bottom:22px;}
+  .pricing .btn-primary{background:var(--lime);color:var(--lime-deep);box-shadow:0 0 0 5px rgba(184,230,46,0.35);}
+  .pricing-fine{font-size:12.5px;color:var(--moss-soft);margin-top:18px;}
+  .deadline{
+    display:inline-flex;align-items:center;gap:8px;background:rgba(201,154,61,0.18);
+    border:1px solid var(--gold);color:var(--gold-soft);
+    padding:8px 16px;border-radius:20px;font-size:13px;font-weight:600;margin-bottom:24px;
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq{padding:64px 0;max-width:760px;margin:0 auto;}
+  .faq h2{font-size:30px;margin-bottom:30px;text-align:center;}
+  .faq details{border-bottom:1px solid var(--line);padding:18px 0;}
+  .faq summary{
+    font-size:15.5px;font-weight:600;cursor:pointer;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;color:var(--ink);
+  }
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::after{content:'+';font-size:20px;color:var(--moss);font-weight:400;flex-shrink:0;margin-left:12px;}
+  .faq details[open] summary::after{content:'−';}
+  .faq p{font-size:14px;color:var(--ink-soft);margin:12px 0 0;line-height:1.6;}
+
+  /* ---------- Final CTA ---------- */
+  .final-cta{padding:60px 0;text-align:center;}
+  .final-cta h2{font-size:28px;margin-bottom:22px;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--forest-deep);color:var(--moss-soft);padding:28px 0;text-align:center;font-size:12px;}
+  footer a{color:var(--moss-soft);}
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero{text-align:center;padding-top:36px;}
+    .hero-sub{margin-left:auto;margin-right:auto;}
+    .hero-ctas{justify-content:center;}
+    .pain-grid{grid-template-columns:1fr;gap:20px;}
+    .feature-grid{grid-template-columns:1fr 1fr;}
+    .compare-grid{grid-template-columns:1fr;}
+    .install-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:32px;}
+    .screens-row{gap:16px;}
+  }
+  @media (max-width:520px){
+    .feature-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <svg width="26" height="26" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#B8E62E"/><path d="M20 30 V17" stroke="#2F4A1E" stroke-width="2" stroke-linecap="round"/><path d="M20 20 C20 14 24 12 28 12 C28 18 24 20 20 20 Z" fill="#2F4A1E"/><path d="M20 24 C20 19 16 17 13 17 C13 22 16 24 20 24 Z" fill="#4C6B2F"/></svg>
+      Broto
+    </div>
+    <a class="nav-cta" href="#comprar">Quero o Broto</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Preço de lançamento até 31 de julho · pagamento único</span>
+      <h1>O carro novo. A viagem dos sonhos. A casa própria. <em>Comece a guardar de verdade.</em></h1>
+      <p class="hero-sub">O Broto é o app que te ajuda a chegar lá: crie um objetivo, guarde aos poucos e organize o resto do seu dinheiro no caminho — entradas, saídas, parcelamentos, gastos fixos automáticos e metas, tudo num só lugar, simples até pra quem nunca usou nada parecido.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#comprar">Quero organizar minhas finanças</a>
+        <span class="price-tag">Preço de lançamento <span class="mono">R$ 47,90</span></span>
+      </div>
+    </div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="phone-notch"></div>
+        <div class="phone-brand"><svg width="20" height="20" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#B8E62E"/><path d="M20 30 V17" stroke="#2F4A1E" stroke-width="2" stroke-linecap="round"/><path d="M20 20 C20 14 24 12 28 12 C28 18 24 20 20 20 Z" fill="#2F4A1E"/><path d="M20 24 C20 19 16 17 13 17 C13 22 16 24 20 24 Z" fill="#4C6B2F"/></svg><span>Broto</span></div>
+        <p class="phone-tagline">Sua organização financeira, crescendo mês a mês.</p>
+        <div class="phone-hero">
+          <svg class="sprout" width="34" height="40" viewBox="0 0 64 76"><path d="M32 72 V38" stroke="#2F4A1E" stroke-width="3" stroke-linecap="round"/><path d="M32 58 C32 48 42 44 50 44 C50 52 44 58 32 58 Z" fill="#3E5A26"/><path d="M32 48 C32 40 24 36 16 36 C16 44 24 48 32 48 Z" fill="#4C6B2F"/></svg>
+          <p class="label">Saldo disponível</p>
+          <div class="value">R$ 3.500,00</div>
+        </div>
+        <div class="phone-stats">
+          <div><p>Entradas</p><p class="v">R$ 3.500,00</p></div>
+          <div><p>Saídas</p><p class="v">R$ 209,90</p></div>
+        </div>
+        <div class="phone-row"><div><p class="cat">Aluguel</p><p class="meta">Gasto fixo · 05/07</p></div><p class="val" style="color:#C1603E;">-R$ 1.200,00</p></div>
+        <div class="phone-row"><div><p class="cat">Notebook</p><p class="meta">Parcela 2/4</p></div><p class="val" style="color:#C1603E;">-R$ 250,00</p></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="stat-callout">
+  <div class="wrap">
+    <div class="stat-callout-box">
+      <p class="stat-callout-label">Você sabia?</p>
+      <p class="stat-callout-number">Só <span class="mono">1 em cada 5</span> brasileiros usa algum app de finanças pessoais</p>
+      <p class="stat-callout-sub">A maioria trava na planilha — ou desiste dela no meio do caminho — ou nem chega a tentar. Não é falta de vontade, é falta de algo simples o suficiente pra pegar e usar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="why-organize">
+  <div class="wrap">
+    <h2>Por que preciso de um organizador financeiro?</h2>
+    <p class="features-sub">Um organizador financeiro é essencial para que você tenha controle total sobre o seu dinheiro, evitando o efeito bola de neve das dívidas e garantindo que suas metas de curto, médio e longo prazo sejam alcançadas com muito mais segurança.</p>
+    <p class="section-eyebrow" style="margin-top:22px;">Principais motivos para usar um organizador</p>
+    <div class="feature-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon tone-daily"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Fim das surpresas no fim do mês</h3>
+        <p>Saber exatamente para onde vai cada centavo da sua renda previne o descontrole e ajuda a cortar gastos desnecessários.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon tone-daily"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
+        <h3>Menos desperdício</h3>
+        <p>Gasto sem propósito é dinheiro que some sem te trazer nada de volta — o organizador te ajuda a enxergar isso antes que vire hábito.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon tone-trust"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
+        <h3>Menos erro de gestão</h3>
+        <p>Organiza os recursos de forma clara, evitando as falhas comuns de quem tenta controlar tudo de cabeça ou em anotações soltas.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon tone-plan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg></div>
+        <h3>Construção de patrimônio</h3>
+        <p>Facilita o processo de poupar dinheiro e direcionar os seus investimentos de forma estratégica.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon tone-trust"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.5-1.5 3-3.5 3-6a5.5 5.5 0 0 0-9-4 5.5 5.5 0 0 0-9 4c0 2.5 1.5 4.5 3 6l6 6Z"/></svg></div>
+        <h3>Redução de estresse</h3>
+        <p>Elimina a ansiedade causada por contas fora de controle e facilita o planejamento para emergências.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon tone-plan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg></div>
+        <h3>Apoio automatizado</h3>
+        <p>Um organizador digital atua como um "treinador": impede decisões impulsivas e mantém você focado nos seus objetivos de vida.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="pain">
+  <div class="wrap">
+    <h2>Se você se identifica com algum destes, o Broto foi feito pra você.</h2>
+    <div class="pain-grid">
+      <div class="pain-item"><p>Já abriu uma planilha de Excel pra controlar os gastos e desistiu depois de duas semanas.</p></div>
+      <div class="pain-item"><p>Esquece de contas fixas e parcelas até elas aparecerem na fatura do cartão.</p></div>
+      <div class="pain-item"><p>Não sabe, no fim do mês, pra onde o dinheiro foi de verdade.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="wrap">
+    <p class="section-eyebrow">O que você recebe</p>
+    <h2>Tudo que uma planilha promete, e nunca entrega no dia a dia</h2>
+    <p class="features-sub">Um app completo, pensado para ser rápido no lançamento do dia a dia e fácil mesmo para quem nunca usou nenhum app de finanças.</p>
+    <div class="feature-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon tone-daily"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+        <h3>Lançamentos em segundos</h3>
+        <p>Entrada, saída ou investimento — escolha o tipo, a categoria e o valor. Sem telas complicadas.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon tone-daily"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></div>
+        <h3>Compra parcelada</h3>
+        <p>Marque quantas parcelas tem a compra e o Broto já lança todas, mês a mês, sozinho.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon tone-daily"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.65 6.35A8 8 0 1 0 19 12"/><path d="M19 4v4h-4"/></svg></div>
+        <h3>Gastos fixos automáticos</h3>
+        <p>Aluguel, assinaturas, internet — cadastre uma vez e o app lança todo mês, sem você precisar lembrar.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon tone-trust"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+        <h3>Aviso antes de vencer</h3>
+        <p>Aviso visual e sonoro alguns dias antes de uma conta vencer — nunca mais uma surpresa na fatura.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon tone-plan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+        <h3>Metas do mês</h3>
+        <p>Defina quanto planeja gastar, economizar e investir, e acompanhe se está no caminho certo.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon tone-plan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V4"/><path d="M4 4h11l-1.5 3.5L15 11H4"/></svg></div>
+        <h3>Objetivos maiores</h3>
+        <p>Carro novo, casa própria, uma viagem — crie um objetivo com o valor que precisa e acompanhe quanto já guardou, separado do resto das suas contas.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon tone-plan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></div>
+        <h3>Resumos e evolução</h3>
+        <p>Veja seu dinheiro por mês, trimestre, semestre ou ano — e um gráfico de evolução dos últimos meses.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon tone-plan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></div>
+        <h3>Categorias do seu jeito</h3>
+        <p>As categorias prontas cobrem o básico, e você pode criar as suas próprias a qualquer momento.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon tone-trust"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></div>
+        <h3>Backup e importação</h3>
+        <p>Salve uma cópia de segurança quando quiser, ou importe uma planilha antiga do Excel em poucos passos.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon tone-trust"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+        <h3>Android e iPhone</h3>
+        <p>Funciona nos dois sistemas, e você ainda pode instalar como um app de verdade na tela inicial.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="compare">
+  <div class="wrap">
+    <h2>Por que pagar todo mês, se dá pra pagar uma vez só?</h2>
+    <div class="compare-grid">
+      <div class="compare-card them">
+        <p class="tag">Apps por assinatura</p>
+        <div class="compare-price mono">R$ 29,90<small>/mês</small></div>
+        <p class="compare-note">≈ R$ 358,80 por ano — e você segue pagando pra sempre.</p>
+        <ul class="compare-list">
+          <li>✕ Cobrança todo mês</li>
+          <li>✕ Se atrasar o pagamento, perde o acesso</li>
+          <li>✕ O valor sobe com o tempo</li>
+        </ul>
+      </div>
+      <div class="compare-card us">
+        <p class="tag">Broto</p>
+        <div class="compare-price mono">R$ 47,90<small> uma vez</small></div>
+        <p class="compare-note">Preço de lançamento. Depois é seu para sempre.</p>
+        <ul class="compare-list">
+          <li>✓ Pagamento único</li>
+          <li>✓ Sem mensalidade, nunca</li>
+          <li>✓ Seus dados ficam com você</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screens">
+  <div class="wrap">
+    <h2>Veja por dentro</h2>
+    <p class="screens-sub">Três momentos reais do app — tela principal, transações e metas do mês.</p>
+    <div class="screens-row">
+
+      <figure>
+        <div class="phone" style="width:200px;">
+          <div class="phone-screen" style="height:400px;padding:18px 10px 10px;">
+            <div class="phone-notch" style="width:80px;"></div>
+            <div class="phone-hero" style="padding:10px;margin-bottom:7px;">
+              <p class="label" style="font-size:8px;">Saldo disponível</p>
+              <div class="value" style="font-size:16px;">R$ 3.500,00</div>
+            </div>
+            <div class="phone-stats" style="margin-bottom:7px;">
+              <div style="padding:6px 7px;"><p style="font-size:7.5px;">Entradas</p><p class="v" style="font-size:10px;">R$ 3.500</p></div>
+              <div style="padding:6px 7px;"><p style="font-size:7.5px;">Saídas</p><p class="v" style="font-size:10px;">R$ 209</p></div>
+            </div>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;">
+              <div style="padding:4px 8px;border-radius:20px;background:#fff;border:1px solid rgba(38,43,34,0.28);font-size:7px;">Metas</div>
+              <div style="padding:4px 8px;border-radius:20px;background:#fff;border:1px solid rgba(38,43,34,0.28);font-size:7px;">Fixos</div>
+            </div>
+          </div>
+        </div>
+        <figcaption>Tela principal</figcaption>
+      </figure>
+
+      <figure>
+        <div class="phone" style="width:200px;">
+          <div class="phone-screen" style="height:400px;padding:18px 10px 10px;">
+            <div class="phone-notch" style="width:80px;"></div>
+            <h3 style="font-size:12px;color:var(--forest);margin:0 0 8px;">Transações</h3>
+            <div class="phone-row"><div><p class="cat" style="font-size:9px;">Salário</p><p class="meta" style="font-size:7px;">05/07</p></div><p class="val" style="font-size:9px;color:#16A34A;">+R$ 3.500</p></div>
+            <div class="phone-row"><div><p class="cat" style="font-size:9px;">Mercado</p><p class="meta" style="font-size:7px;">04/07</p></div><p class="val" style="font-size:9px;color:#C1603E;">-R$ 89,90</p></div>
+            <div class="phone-row"><div><p class="cat" style="font-size:9px;">Internet</p><p class="meta" style="font-size:7px;">Gasto fixo</p></div><p class="val" style="font-size:9px;color:#C1603E;">-R$ 120</p></div>
+          </div>
+        </div>
+        <figcaption>Transações com selos automáticos</figcaption>
+      </figure>
+
+      <figure>
+        <div class="phone" style="width:200px;">
+          <div class="phone-screen" style="height:400px;padding:18px 10px 10px;">
+            <div class="phone-notch" style="width:80px;"></div>
+            <h3 style="font-size:12px;color:var(--forest);margin:0 0 10px;">Metas do mês</h3>
+            <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:8px;margin-bottom:4px;"><span>Gastos</span><span>R$ 209 / R$ 500</span></div><div style="height:6px;background:#DCFCE7;border-radius:4px;"><div style="height:100%;width:42%;background:#16A34A;border-radius:4px;"></div></div></div>
+            <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:8px;margin-bottom:4px;"><span>Investimento</span><span>R$ 300 / R$ 400</span></div><div style="height:6px;background:#DCFCE7;border-radius:4px;"><div style="height:100%;width:75%;background:#16A34A;border-radius:4px;"></div></div></div>
+            <div style="background:#B8E62E;color:#2F4A1E;text-align:center;border-radius:8px;padding:8px;font-size:9px;font-weight:600;">Salvar metas</div>
+          </div>
+        </div>
+        <figcaption>Metas com progresso visual</figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+<section class="install">
+  <div class="wrap">
+    <h2>Baixe e instale no seu celular em menos de 1 minuto</h2>
+    <p class="install-sub">O Broto abre direto no navegador — sem loja de aplicativos, sem cadastro. Depois de comprar, você recebe um link de acesso.</p>
+    <div class="install-grid">
+
+      <div class="install-col">
+        <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/></svg> No Android</h3>
+        <ol class="install-steps">
+          <li>Abra o link de acesso no <strong>Chrome</strong>.</li>
+          <li>Toque no menu (⋮) no canto superior direito.</li>
+          <li>Escolha <strong>"Adicionar à tela inicial"</strong> ou <strong>"Instalar app"</strong>.</li>
+          <li>Pronto — o ícone do Broto aparece na sua tela, como qualquer outro app.</li>
+        </ol>
+      </div>
+
+      <div class="install-col">
+        <h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/></svg> No iPhone</h3>
+        <ol class="install-steps">
+          <li>Abra o link de acesso no <strong>Safari</strong> (precisa ser o Safari, não outro app).</li>
+          <li>Toque no ícone de compartilhar <span class="mono">(□↑)</span> na barra inferior.</li>
+          <li>Escolha <strong>"Adicionar à Tela de Início"</strong>.</li>
+          <li>Pronto — o ícone do Broto aparece na sua tela, como qualquer outro app.</li>
+        </ol>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="comprar">
+  <div class="wrap">
+    <p class="pricing-eyebrow">Preço de lançamento</p>
+    <h2>Garanta o Broto antes do valor subir</h2>
+    <div class="deadline">Válido até 31 de julho — em agosto o valor sobe</div>
+    <div class="price-big mono">R$ 47,90</div>
+    <p class="price-was">Pagamento único. Sem mensalidade, nunca.</p>
+    <a class="btn-primary" href="#">Quero garantir o meu agora</a>
+    <p class="pricing-fine">Acesso enviado por e-mail assim que o pagamento for aprovado.</p>
+  </div>
+</section>
+
+<section class="faq">
+  <h2>Perguntas frequentes</h2>
+
+  <details>
+    <summary>Preciso pagar mensalidade?</summary>
+    <p>Não. O Broto é pagamento único. Você paga uma vez e usa para sempre, sem cobrança recorrente.</p>
+  </details>
+
+  <details>
+    <summary>Funciona no iPhone e no Android?</summary>
+    <p>Sim, funciona nos dois. Você pode até adicionar o Broto à tela inicial do seu celular, como um aplicativo normal — veja o passo a passo mais acima nesta página.</p>
+  </details>
+
+  <details>
+    <summary>Qual a diferença entre Investimento e Objetivos?</summary>
+    <p>Investimento é pra dinheiro que já está aplicado no mercado financeiro — poupança, CDB, ações, criptomoedas, letras de câmbio — e você quer acompanhar separado do resto. Objetivos é pra juntar dinheiro com um propósito específico: comprar um carro, fazer uma viagem, dar entrada numa casa, quitar uma dívida. São coisas diferentes, e o Broto trata cada uma do seu jeito, sem misturar.</p>
+  </details>
+
+  <details>
+    <summary>Meus dados ficam salvos na internet?</summary>
+    <p>Não. Seus dados ficam salvos só no seu próprio celular, com total privacidade. Por isso, recomendamos fazer backup de vez em quando — o próprio app avisa quando é hora.</p>
+  </details>
+
+  <details>
+    <summary>Preciso de internet para usar?</summary>
+    <p>Não. Depois de aberto uma vez, o app funciona normalmente sem internet.</p>
+  </details>
+
+  <details>
+    <summary>Já uso uma planilha do Excel. Dá pra importar meus dados antigos?</summary>
+    <p>Sim. O Broto tem uma função de importar planilhas antigas em formato CSV, direto de dentro do app.</p>
+  </details>
+
+  <details>
+    <summary>Como recebo o produto depois de comprar?</summary>
+    <p>Você recebe um link de acesso por e-mail assim que o pagamento for aprovado. É só abrir esse link no celular e, se quiser, adicionar à tela inicial.</p>
+  </details>
+
+  <details>
+    <summary>Por que o preço é R$ 47,90?</summary>
+    <p>Esse é o preço de lançamento, válido até 31 de julho. A partir de agosto, o valor sobe — quem compra agora garante o valor mais baixo. Mesmo assim, é bem menos do que um ano de mensalidade em apps parecidos.</p>
+  </details>
+
+</section>
+
+<section class="final-cta">
+  <div class="wrap">
+    <h2>Sua planilha não vai se organizar sozinha. O Broto já faz isso.</h2>
+    <a class="btn-primary" href="#comprar">Quero o Broto agora</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Broto — organização financeira pessoal. Uso individual e intransferível; redistribuição não autorizada.
+  </div>
+</footer>
+
+</body>
+</html>
