@@ -5,8 +5,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="ngRY1bhx2aitJ7kC2L_QFctfKSSe8KB1PKiFr_v0crY" />
+<script>
+(function(){
+  try{
+    var params = new URLSearchParams(location.search);
+    if (params.get('lang')) { document.cookie = 'broto_lang=' + params.get('lang') + '; path=/; max-age=31536000'; return; }
+    if (document.cookie.indexOf('broto_lang=') !== -1) return;
+    var lang = ((navigator.language || navigator.userLanguage || '')).toLowerCase();
+    if (lang.indexOf('es') === 0) { location.replace('es/index.html?lang=es'); }
+    else if (lang.indexOf('pt') !== 0) { location.replace('en/index.html?lang=en'); }
+  }catch(e){}
+})();
+</script>
 <title>Broto — o carro, a viagem, a casa própria. Comece a guardar de verdade.</title>
 <meta name="description" content="O app de organização financeira que te ajuda a guardar dinheiro pra objetivos de verdade — carro, viagem, casa própria — e organiza o resto no caminho. Pagamento único, sem mensalidade.">
+<link rel="alternate" hreflang="pt-BR" href="index.html">
+<link rel="alternate" hreflang="en" href="en/index.html">
+<link rel="alternate" hreflang="es" href="es/index.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23B8E62E'/%3E%3Cpath d='M20 30 V17' stroke='%232F4A1E' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M20 20 C20 14 24 12 28 12 C28 18 24 20 20 20 Z' fill='%232F4A1E'/%3E%3Cpath d='M20 24 C20 19 16 17 13 17 C13 22 16 24 20 24 Z' fill='%234C6B2F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,8 +75,12 @@
     display:flex;align-items:center;gap:10px;
   }
   .nav-brand{display:flex;align-items:center;gap:9px;font-family:'Fraunces',serif;font-weight:600;font-size:19px;color:var(--forest);}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:14px;}
+  .lang-switch{display:flex;gap:2px;font-size:12.5px;font-weight:600;color:var(--ink-soft);}
+  .lang-switch a{text-decoration:none;padding:5px 8px;border-radius:7px;}
+  .lang-switch a.active{background:var(--mint-strong);color:var(--forest);}
   .nav-cta{
-    margin-left:auto;background:var(--lime);color:var(--lime-deep);text-decoration:none;
+    background:var(--lime);color:var(--lime-deep);text-decoration:none;
     padding:10px 18px;border-radius:9px;font-size:13.5px;font-weight:600;
     white-space:nowrap;
   }
@@ -242,7 +261,14 @@
       <svg width="26" height="26" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#B8E62E"/><path d="M20 30 V17" stroke="#2F4A1E" stroke-width="2" stroke-linecap="round"/><path d="M20 20 C20 14 24 12 28 12 C28 18 24 20 20 20 Z" fill="#2F4A1E"/><path d="M20 24 C20 19 16 17 13 17 C13 22 16 24 20 24 Z" fill="#4C6B2F"/></svg>
       Broto
     </div>
-    <a class="nav-cta" href="#comprar">Quero o Broto</a>
+    <div class="nav-right">
+      <div class="lang-switch">
+        <a href="index.html?lang=pt" class="active">PT</a>
+        <a href="en/index.html?lang=en">EN</a>
+        <a href="es/index.html?lang=es">ES</a>
+      </div>
+      <a class="nav-cta" href="#comprar">Quero o Broto</a>
+    </div>
   </div>
 </nav>
 
